@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-mem-act"
+version = "0.1.0"
+description = "AgentMem: persistent visual and semantic memory for robot action"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["huggingface-hub>=0.34,<2"]
+
+[tool.setuptools.packages.find]
+include = ["agentmem*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.txt", "*.sh"]

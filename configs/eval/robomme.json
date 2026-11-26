@@ -1,0 +1,4 @@
+{
+  "benchmark": "robomme",
+  "image_max_tokens": 256
+}

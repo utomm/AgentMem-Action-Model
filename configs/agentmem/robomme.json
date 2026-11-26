@@ -1,0 +1,20 @@
+{
+  "run_name": "agentmem_robomme",
+  "model_path": "models/base/Qwen3-VL-4B-Instruct",
+  "init_adapter_path": null,
+  "dataset_path": "data/prepared/robomme/actual_training_v1/decoded/manifest.json",
+  "dataset_manifest_path": "data/prepared/robomme/actual_training_v1/decoded/manifest.json",
+  "dataset_index_path": "data/prepared/robomme/actual_training_v1/decoded/index_all.npy",
+  "output_dir": "outputs/robomme",
+  "expected_world_size": 8,
+  "per_device_train_batch_size": 4,
+  "gradient_accumulation_steps": 2,
+  "expected_global_batch_size": 64,
+  "num_train_epochs": 3,
+  "max_length": 4096,
+  "image_max_tokens": 256,
+  "logging_steps": 10,
+  "save_steps": 1000,
+  "save_total_limit": 2,
+  "dataset_num_workers": 2
+}

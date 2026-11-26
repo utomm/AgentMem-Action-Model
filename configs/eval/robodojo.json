@@ -1,0 +1,4 @@
+{
+  "benchmark": "robodojo",
+  "image_max_tokens": 256
+}

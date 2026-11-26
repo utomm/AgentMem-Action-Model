@@ -1,0 +1,18 @@
+{
+  "BinFill": "dense8",
+  "ButtonUnmaskSwap": "symbolic_v3",
+  "ButtonUnmask": "dense8",
+  "InsertPeg": "dense8",
+  "MoveCube": "dense8",
+  "PatternLock": "reference_causal_v5",
+  "PickHighlight": "dense8",
+  "PickXtimes": "dense8",
+  "RouteStick": "reference_causal_v5",
+  "StopCube": "dense8",
+  "SwingXtimes": "dense8",
+  "VideoPlaceButton": "reference_causal_v5",
+  "VideoPlaceOrder": "reference_causal_v5",
+  "VideoRepick": "reference_causal_v5",
+  "VideoUnmaskSwap": "reference_causal_v5",
+  "VideoUnmask": "reference_causal_v5"
+}

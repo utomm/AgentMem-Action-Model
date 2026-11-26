@@ -1,0 +1,4 @@
+{
+  "benchmark": "rmbench",
+  "image_max_tokens": 256
+}

@@ -1,0 +1,12 @@
+[submodule "environments/libero_mem"]
+	path = environments/libero_mem
+	url = https://github.com/utomm/libero-mem.git
+[submodule "environments/rmbench"]
+	path = environments/rmbench
+	url = https://github.com/utomm/RMBench.git
+[submodule "environments/robomme"]
+	path = environments/robomme
+	url = https://github.com/utomm/robomme_benchmark.git
+[submodule "environments/robodojo"]
+	path = environments/robodojo
+	url = https://github.com/utomm/RoboDojo.git

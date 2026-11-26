@@ -1,0 +1,17 @@
+{
+  "note": "Original training-source hashes are retained for provenance. Package imports and release entry points were adapted; these are not assertions that every current file is byte-identical.",
+  "original_source_sha256": {
+    "train_dense.py": "d3d9136934cce47896b83e9af60f45b45ecb5c4d6c2521c9218f98620c2129b8",
+    "overlay_reader.py": "7dd0f807f497ed2c67f8c7d3f055a54644a783b9c5f431f1fbe3ceed361e64aa",
+    "robodojo_streaming.py": "22d9323fe578330092c147bcf2813a5d08aadd58894cadbe8b20ea11efade129",
+    "streaming.py": "28c307ee096eada56ce4e0816bc21f29cd3f901600b5bee4f898db2f36a04fdf",
+    "deepspeed_zero2.json": "195c7607309766de672faf4751c27a9445d6207595f6542f640c2888d89b913b"
+  },
+  "release_sha256": {
+    "train_dense.py": "259d75cab15e66ce6f052321079de60ff3c38eaba9810a5ebf060232b2fd4d0d",
+    "overlay_reader.py": "1260bacae7def67b754d693ed3dc07d5faae7a93b59d9e290789e0a31399c3a4",
+    "robodojo_streaming.py": "5bfff1a1c440e652dbe4a25755a5358ec795127d08f3d76c2d42539ed9946acb",
+    "streaming.py": "28c307ee096eada56ce4e0816bc21f29cd3f901600b5bee4f898db2f36a04fdf",
+    "deepspeed_zero2.json": "195c7607309766de672faf4751c27a9445d6207595f6542f640c2888d89b913b"
+  }
+}

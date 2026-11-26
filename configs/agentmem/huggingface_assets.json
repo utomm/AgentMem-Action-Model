@@ -1,0 +1,166 @@
+{
+  "collection": "https://huggingface.co/collections/you2who/amam-models-and-annotations-6b07deecb14d1c8e0abb5070",
+  "visibility": "private",
+  "annotation_license": "cc-by-4.0",
+  "base_model": {
+    "repo_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "local_directory": "models/base/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+  },
+  "repositories": [
+    {
+      "repo_id": "you2who/AMAM-robomme-vlm",
+      "repo_type": "model",
+      "benchmark": "robomme",
+      "component": "vlm",
+      "version": "integrated16_v6_epoch3",
+      "local_directory": "models/robomme/vlm/integrated16_v6_epoch3",
+      "revision": "6fa3c23ffeb2bc05225801abf4d8b8f1da5cc782",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/you2who/AMAM-robomme-vlm"
+    },
+    {
+      "repo_id": "you2who/AMAM-robomme-vla",
+      "repo_type": "model",
+      "benchmark": "robomme",
+      "component": "vla",
+      "version": "raw80000",
+      "local_directory": "models/robomme/vla/raw80000",
+      "revision": "2655fe5977475dac62bc7c246eec6b587402d753",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/you2who/AMAM-robomme-vla"
+    },
+    {
+      "repo_id": "you2who/AMAM-robomme-annotations",
+      "repo_type": "dataset",
+      "benchmark": "robomme",
+      "component": "annotations",
+      "version": "actual_training_v1",
+      "local_directory": "data/annotations/robomme/actual_training_v1",
+      "revision": "4d6b0460c1f5a5cca6e31a2f3313b8ee6b5a3ab5",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/datasets/you2who/AMAM-robomme-annotations"
+    },
+    {
+      "repo_id": "you2who/AMAM-rmbench-vlm",
+      "repo_type": "model",
+      "benchmark": "rmbench",
+      "component": "vlm",
+      "version": "fullv7",
+      "local_directory": "models/rmbench/vlm/fullv7",
+      "revision": "83e3ec40c540cb509ecba2f5e0ba874f08409cdd",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/you2who/AMAM-rmbench-vlm"
+    },
+    {
+      "repo_id": "you2who/AMAM-rmbench-vla",
+      "repo_type": "model",
+      "benchmark": "rmbench",
+      "component": "vla",
+      "version": "abs60000",
+      "local_directory": "models/rmbench/vla/abs60000",
+      "revision": "5463fc087468bae8f553bc603b10139d89717ed3",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/you2who/AMAM-rmbench-vla"
+    },
+    {
+      "repo_id": "you2who/AMAM-rmbench-annotations",
+      "repo_type": "dataset",
+      "benchmark": "rmbench",
+      "component": "annotations",
+      "version": "actual_training_v1",
+      "local_directory": "data/annotations/rmbench/actual_training_v1",
+      "revision": "c7e12ed7b0c6d29176dcb95c155ec56b2065a68f",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/datasets/you2who/AMAM-rmbench-annotations"
+    },
+    {
+      "repo_id": "you2who/AMAM-robodojo-mem-vlm",
+      "repo_type": "model",
+      "benchmark": "robodojo_mem",
+      "component": "vlm",
+      "version": "v6_step18500",
+      "local_directory": "models/robodojo_mem/vlm/v6_step18500",
+      "revision": "1cfd9f8990b186b0c9811d1aaf7675aad1c5ee3e",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/you2who/AMAM-robodojo-mem-vlm"
+    },
+    {
+      "repo_id": "you2who/AMAM-robodojo-mem-vla",
+      "repo_type": "model",
+      "benchmark": "robodojo_mem",
+      "component": "vla",
+      "version": "abs45000",
+      "local_directory": "models/robodojo_mem/vla/abs45000",
+      "revision": "fa0f743c3cf75a7c3ab1d3840f14d99c404a681d",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/you2who/AMAM-robodojo-mem-vla"
+    },
+    {
+      "repo_id": "you2who/AMAM-robodojo-mem-annotations",
+      "repo_type": "dataset",
+      "benchmark": "robodojo_mem",
+      "component": "annotations",
+      "version": "actual_training_v1",
+      "local_directory": "data/annotations/robodojo_mem/actual_training_v1",
+      "revision": "30b695a955fb9db76f5875f39479a5e51ef4d8b4",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/datasets/you2who/AMAM-robodojo-mem-annotations"
+    },
+    {
+      "repo_id": "you2who/AMAM-libero-mem-vlm",
+      "repo_type": "model",
+      "benchmark": "libero_mem",
+      "component": "vlm",
+      "version": "hold_v1_step16724",
+      "local_directory": "models/libero_mem/vlm/hold_v1_step16724",
+      "revision": "b7b19c82235c27fdcf0987989ad6b6ed9517e811",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/you2who/AMAM-libero-mem-vlm"
+    },
+    {
+      "repo_id": "you2who/AMAM-libero-mem-vla",
+      "repo_type": "model",
+      "benchmark": "libero_mem",
+      "component": "vla",
+      "version": "hold_v1_step50070",
+      "local_directory": "models/libero_mem/vla/hold_v1_step50070",
+      "revision": "bbe751156284ab94c4c9f4058631c1ed1690c7b1",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/you2who/AMAM-libero-mem-vla"
+    },
+    {
+      "repo_id": "you2who/AMAM-libero-mem-annotations",
+      "repo_type": "dataset",
+      "benchmark": "libero_mem",
+      "component": "annotations",
+      "version": "actual_training_v1",
+      "local_directory": "data/annotations/libero_mem/actual_training_v1",
+      "revision": "edd7abde0f50e1612d05bddab7521354e4b7db8e",
+      "sha256_manifest": "SHA256SUMS.json",
+      "url": "https://huggingface.co/datasets/you2who/AMAM-libero-mem-annotations"
+    }
+  ],
+  "upstream_datasets": {
+    "robomme": {
+      "repo_id": "Yinpei/robomme_data_lerobot",
+      "revision": "1510653cccb4d9e5165fb3141c06d88053decc20",
+      "local_directory": "data/original/robomme"
+    },
+    "rmbench": {
+      "repo_id": "TianxingChen/RMBench",
+      "revision": "5d8ff21038fba32ea549e9eee8497aaba9aab5cf",
+      "local_directory": "data/original/rmbench"
+    },
+    "robodojo_mem": {
+      "repo_id": "RoboDojo-Benchmark/RoboDojo",
+      "revision": "35efbc7dedfdbeeb6e95fb749bd885d73d483e41",
+      "local_directory": "data/original/robodojo_mem"
+    },
+    "libero_mem": {
+      "repo_id": "libero-mem/LIBERO-Mem",
+      "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+      "local_directory": "data/original/libero_mem"
+    }
+  }
+}

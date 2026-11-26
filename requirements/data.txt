@@ -1,0 +1,6 @@
+numpy>=1.26
+Pillow>=11.3
+h5py>=3.11
+av>=14
+opencv-python-headless>=4.10
+pyarrow>=20

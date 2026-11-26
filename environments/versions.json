@@ -1,0 +1,26 @@
+{
+  "libero_mem": {
+    "repository": "https://github.com/utomm/libero-mem.git",
+    "commit": "3b35516f26e4f72e113fd2632c7aaf18dbd141bc",
+    "release_branch": "amam-eval",
+    "path": "environments/libero_mem"
+  },
+  "rmbench": {
+    "repository": "https://github.com/utomm/RMBench.git",
+    "commit": "7841430f260848947b8ab1d6a70521192772a6b7",
+    "release_branch": "amam-eval",
+    "path": "environments/rmbench"
+  },
+  "robomme": {
+    "repository": "https://github.com/utomm/robomme_benchmark.git",
+    "commit": "c497456477dc178a5bf5e794995383d39e1ae085",
+    "release_branch": "amam-eval",
+    "path": "environments/robomme"
+  },
+  "robodojo": {
+    "repository": "https://github.com/utomm/RoboDojo.git",
+    "commit": "fbdd7f7f3cc624cbaf61d04d2cf23757747ca8d8",
+    "release_branch": "amam-eval",
+    "path": "environments/robodojo"
+  }
+}
