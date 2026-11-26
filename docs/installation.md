@@ -9,7 +9,6 @@ git submodule update --init --recursive
 uv venv --python 3.11 .venv-download
 uv pip install --python .venv-download/bin/python -e .
 source .venv-download/bin/activate
-hf auth login
 ```
 
 ## VLM inference

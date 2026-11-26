@@ -1,6 +1,6 @@
 {
-  "collection": "https://huggingface.co/collections/you2who/amam-models-and-annotations-6b07deecb14d1c8e0abb5070",
-  "visibility": "private",
+  "collection": "https://huggingface.co/collections/you2who/agentmem-models-and-annotations-6b07deecb14d1c8e0abb5070",
+  "visibility": "public",
   "annotation_license": "cc-by-4.0",
   "base_model": {
     "repo_id": "Qwen/Qwen3-VL-4B-Instruct",
@@ -15,7 +15,7 @@
       "component": "vlm",
       "version": "integrated16_v6_epoch3",
       "local_directory": "models/robomme/vlm/integrated16_v6_epoch3",
-      "revision": "6fa3c23ffeb2bc05225801abf4d8b8f1da5cc782",
+      "revision": "214abb30607974ffa9c2d9c32f75824911491598",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/you2who/AMAM-robomme-vlm"
     },
@@ -26,7 +26,7 @@
       "component": "vla",
       "version": "raw80000",
       "local_directory": "models/robomme/vla/raw80000",
-      "revision": "2655fe5977475dac62bc7c246eec6b587402d753",
+      "revision": "380ce65346954e12e04204c7a2b165b29f99c73a",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/you2who/AMAM-robomme-vla"
     },
@@ -37,7 +37,7 @@
       "component": "annotations",
       "version": "actual_training_v1",
       "local_directory": "data/annotations/robomme/actual_training_v1",
-      "revision": "4d6b0460c1f5a5cca6e31a2f3313b8ee6b5a3ab5",
+      "revision": "dba985e996d40157af83eb188efa25b76f63688f",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/datasets/you2who/AMAM-robomme-annotations"
     },
@@ -48,7 +48,7 @@
       "component": "vlm",
       "version": "fullv7",
       "local_directory": "models/rmbench/vlm/fullv7",
-      "revision": "83e3ec40c540cb509ecba2f5e0ba874f08409cdd",
+      "revision": "621c697100de6525059001cab80101b4e05c36f2",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/you2who/AMAM-rmbench-vlm"
     },
@@ -59,7 +59,7 @@
       "component": "vla",
       "version": "abs60000",
       "local_directory": "models/rmbench/vla/abs60000",
-      "revision": "5463fc087468bae8f553bc603b10139d89717ed3",
+      "revision": "24a6d1637ed3a248b33466eebc7c4d2ea59407ae",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/you2who/AMAM-rmbench-vla"
     },
@@ -70,7 +70,7 @@
       "component": "annotations",
       "version": "actual_training_v1",
       "local_directory": "data/annotations/rmbench/actual_training_v1",
-      "revision": "c7e12ed7b0c6d29176dcb95c155ec56b2065a68f",
+      "revision": "d0424938b9fbfd51f1fb5036bb4e573e283bc38e",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/datasets/you2who/AMAM-rmbench-annotations"
     },
@@ -81,7 +81,7 @@
       "component": "vlm",
       "version": "v6_step18500",
       "local_directory": "models/robodojo_mem/vlm/v6_step18500",
-      "revision": "1cfd9f8990b186b0c9811d1aaf7675aad1c5ee3e",
+      "revision": "4965ac7e22b4f7f308018a6d5b65514162d5417d",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/you2who/AMAM-robodojo-mem-vlm"
     },
@@ -92,7 +92,7 @@
       "component": "vla",
       "version": "abs45000",
       "local_directory": "models/robodojo_mem/vla/abs45000",
-      "revision": "fa0f743c3cf75a7c3ab1d3840f14d99c404a681d",
+      "revision": "9352b71898455adeef5e402f598eb6bde4b7baaa",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/you2who/AMAM-robodojo-mem-vla"
     },
@@ -103,7 +103,7 @@
       "component": "annotations",
       "version": "actual_training_v1",
       "local_directory": "data/annotations/robodojo_mem/actual_training_v1",
-      "revision": "30b695a955fb9db76f5875f39479a5e51ef4d8b4",
+      "revision": "714cfeafbaf88fc70cdfc0643434a2d0a2994f79",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/datasets/you2who/AMAM-robodojo-mem-annotations"
     },
@@ -114,7 +114,7 @@
       "component": "vlm",
       "version": "hold_v1_step16724",
       "local_directory": "models/libero_mem/vlm/hold_v1_step16724",
-      "revision": "b7b19c82235c27fdcf0987989ad6b6ed9517e811",
+      "revision": "7381f8cf51ee84e4db233a854aec02786ad2801f",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/you2who/AMAM-libero-mem-vlm"
     },
@@ -125,7 +125,7 @@
       "component": "vla",
       "version": "hold_v1_step50070",
       "local_directory": "models/libero_mem/vla/hold_v1_step50070",
-      "revision": "bbe751156284ab94c4c9f4058631c1ed1690c7b1",
+      "revision": "0522d0b18c3813f446f1f56ec4f5484e12947921",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/you2who/AMAM-libero-mem-vla"
     },
@@ -136,7 +136,7 @@
       "component": "annotations",
       "version": "actual_training_v1",
       "local_directory": "data/annotations/libero_mem/actual_training_v1",
-      "revision": "edd7abde0f50e1612d05bddab7521354e4b7db8e",
+      "revision": "53c0dfaead649fbb700b719c2d7a1f65a44593af",
       "sha256_manifest": "SHA256SUMS.json",
       "url": "https://huggingface.co/datasets/you2who/AMAM-libero-mem-annotations"
     }
