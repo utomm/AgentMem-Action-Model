@@ -12,7 +12,7 @@ Follow [installation](docs/installation.md), then download the models for your b
 python -m agentmem.assets --benchmarks robomme --components base vlm vla
 ```
 
-Models and annotations are available in the [Hugging Face collection](https://huggingface.co/collections/you2who/agentmem-models-and-annotations-6b07deecb14d1c8e0abb5070). Each benchmark has separate VLM, VLA and annotation repositories.
+The default is our [4-in-1 VLM](https://huggingface.co/you2who/AgentMem-4in1-VLM): one shared LoRA for all four benchmarks and 42 tasks. Download it once; each benchmark keeps its own VLA and annotations. The previous per-benchmark VLMs remain available with `--vlm-variant benchmark` on both download and evaluation commands.
 
 ## Evaluate
 
@@ -37,7 +37,18 @@ source .venv-train/bin/activate
 NPROC_PER_NODE=8 bash agentmem/agent/train.sh configs/agentmem/robomme.json
 ```
 
-The default VLM recipe trains a fresh LoRA from Qwen3-VL-4B-Instruct for 3 epochs. See [training](docs/training.md) for other benchmarks and a short test. A unified 4-benchmark, 42-task VLM is in training.
+The default VLM recipe trains a fresh LoRA from Qwen3-VL-4B-Instruct for 3 epochs. See [training](docs/training.md) for other benchmarks and a short test. The shared 4-in-1 checkpoint is trained for 3 epochs.
+
+## Results
+
+| Benchmark | Episodes | Per-benchmark VLM SR | 4-in-1 VLM SR | Difference |
+|---|---:|---:|---:|---:|
+| RoboMME | 800/800 | 70.13% | 66.63% | −3.50 pp |
+| LIBERO-Mem | 1000/1000 | 54.10% | 56.20% | +2.10 pp |
+| RMBench | 1000/1000 | 62.70% | 63.40% | +0.70 pp |
+| RoboDojo-Mem | 300/300 | 30.33% | 32.33% | +2.00 pp |
+
+RoboMME and LIBERO-Mem use up to three generation attempts for invalid Agent outputs. RMBench and RoboDojo retain completed original cases; RoboDojo resumed cases use this retry policy. Six unstable sorting layouts count as failures (sorting: 1/50; overall: 97/300). LIBERO-Mem uses hold-v1 without action striding; relaxed SR is **57.80%** and completion is **77.84%**.
 
 ## Files
 

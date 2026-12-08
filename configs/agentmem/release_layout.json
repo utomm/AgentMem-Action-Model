@@ -7,36 +7,41 @@
   "annotation_version": "actual_training_v1",
   "benchmarks": {
     "robomme": {
-      "vlm": "models/robomme/vlm/integrated16_v6_epoch3",
+      "vlm": "models/shared/vlm/all4_epoch3_step119361",
       "vla": "models/robomme/vla/raw80000",
       "original": "data/original/robomme",
       "annotations": "data/annotations/robomme/actual_training_v1",
       "prepared": "data/prepared/robomme/actual_training_v1",
-      "annotation_archive": "robomme_actual_training.tar.gz"
+      "annotation_archive": "robomme_actual_training.tar.gz",
+      "benchmark_vlm": "models/robomme/vlm/integrated16_v6_epoch3"
     },
     "rmbench": {
-      "vlm": "models/rmbench/vlm/fullv7",
+      "vlm": "models/shared/vlm/all4_epoch3_step119361",
       "vla": "models/rmbench/vla/abs60000",
       "original": "data/original/rmbench",
       "annotations": "data/annotations/rmbench/actual_training_v1",
       "prepared": "data/prepared/rmbench/actual_training_v1",
-      "annotation_archive": "rmbench_actual_training.tar.gz"
+      "annotation_archive": "rmbench_actual_training.tar.gz",
+      "benchmark_vlm": "models/rmbench/vlm/fullv7"
     },
     "robodojo_mem": {
-      "vlm": "models/robodojo_mem/vlm/v6_step18500",
+      "vlm": "models/shared/vlm/all4_epoch3_step119361",
       "vla": "models/robodojo_mem/vla/abs45000",
       "original": "data/original/robodojo_mem",
       "annotations": "data/annotations/robodojo_mem/actual_training_v1",
       "prepared": "data/prepared/robodojo_mem/actual_training_v1",
-      "annotation_archive": "robodojo_mem_actual_training.tar.gz"
+      "annotation_archive": "robodojo_mem_actual_training.tar.gz",
+      "benchmark_vlm": "models/robodojo_mem/vlm/v6_step18500"
     },
     "libero_mem": {
-      "vlm": "models/libero_mem/vlm/hold_v1_step16724",
+      "vlm": "models/shared/vlm/all4_epoch3_step119361",
       "vla": "models/libero_mem/vla/hold_v1_step50070",
       "original": "data/original/libero_mem",
       "annotations": "data/annotations/libero_mem/actual_training_v1",
       "prepared": "data/prepared/libero_mem/actual_training_v1",
-      "annotation_archive": "libero_mem_actual_training.tar.gz"
+      "annotation_archive": "libero_mem_actual_training.tar.gz",
+      "benchmark_vlm": "models/libero_mem/vlm/hold_v1_step16724"
     }
-  }
+  },
+  "shared_vlm": "models/shared/vlm/all4_epoch3_step119361"
 }

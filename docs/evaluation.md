@@ -10,7 +10,7 @@ python -m agentmem.eval --benchmark robomme \
   --tasks ButtonUnmaskSwap --episodes 1
 ```
 
-The command starts both model services, runs the simulator and prints the results. Model paths are selected automatically from the asset configuration.
+The command starts both model services, runs the simulator and prints the results. Model paths are selected automatically from the asset configuration. All four environments use the shared 4-in-1 VLM by default, with their original benchmark-specific VLA. Use `--vlm-variant benchmark` for the previous VLM, or `--vlm-adapter` for any local adapter.
 
 ## Other benchmarks
 
@@ -24,6 +24,8 @@ Use the same command with the following arguments:
 | LIBERO-Mem | `libero_mem` | `.venv-libero/bin/python` | `0 1 2` |
 
 RoboDojo additionally requires `--extensions /path/to/conveyor/extension`. `--episodes` is the number of episodes per task. Use `--seed` to select the seed, and RoboMME's `--episode-start` to select its starting episode.
+
+Invalid JSON or schema fields trigger up to two corrective regenerations (three total attempts). Only a valid output updates memory. RoboDojo evaluation has no fixed wall-clock timeout.
 
 ## Devices
 

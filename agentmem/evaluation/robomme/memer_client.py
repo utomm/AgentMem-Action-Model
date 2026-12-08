@@ -5,6 +5,8 @@ import base64
 import json
 import re
 import time
+
+from .retry import request_validated
 from io import BytesIO
 from pathlib import Path
 
@@ -97,6 +99,48 @@ def image_part(image):
     Image.fromarray(image).save(buffer, format="PNG")
     data = base64.b64encode(buffer.getvalue()).decode()
     return {"type": "image_url", "image_url": {"url": "data:image/png;base64," + data}}
+
+
+def validate_prediction(raw, indices, symbolic, output_format):
+    """Validate Agent JSON before any episode memory is updated.
+
+    Args:
+        raw: Generated JSON string.
+        indices: Indices of the current observation frames.
+        symbolic: Whether a facts list is required.
+        output_format: Official MemER or steering JSON schema.
+
+    Returns:
+        Validated prediction dictionary.
+    """
+    prediction = json.loads(raw.removesuffix("<|im_end|>").strip())
+    if symbolic:
+        memory = prediction["memory"]
+        if not isinstance(memory, list) or not all(isinstance(f, str) and f.strip() for f in memory):
+            raise ValueError("Symbolic memory must be a list of nonempty factual strings")
+    positions = prediction["keyframe_positions"]
+    task_key = "task" if output_format == "steering_json" else "current_subtask"
+    if (
+        not isinstance(prediction[task_key], str)
+        or not prediction[task_key].strip()
+        or not isinstance(positions, list)
+        or not all(type(p) is int and 1 <= p <= len(indices) for p in positions)
+    ):
+        raise ValueError(f"Invalid MemER prediction: {prediction}")
+    if output_format == "steering_json":
+        hints = prediction.get("hints", [])
+        if not isinstance(hints, list) or len(hints) > 2:
+            raise ValueError(f"Invalid hints: {hints}")
+        for hint in hints:
+            point = hint["point_2d"]
+            if (
+                hint["label"] not in ("grasp_target", "place_target", "move_target")
+                or not isinstance(point, list)
+                or len(point) != 2
+                or not all(type(x) is int and 0 <= x <= 1000 for x in point)
+            ):
+                raise ValueError(f"Invalid hint: {hint}")
+    return prediction
 
 
 class InvalidMemerOutput(ValueError):
@@ -248,51 +292,18 @@ class MemerClient:
             messages[1]["content"] = content
             request["messages"] = messages
         sent = time.perf_counter()
-        response = self.session.post(self.url + "/chat/completions", json=request, timeout=180)
-        response.raise_for_status()
-        body = response.json()
+        prediction, body, attempts = request_validated(
+            self.session, self.url + "/chat/completions", request,
+            lambda raw: validate_prediction(raw, indices, self.symbolic, self.output_format),
+        )
         returned = time.perf_counter()
-        raw = body["choices"][0]["message"]["content"]
-        try:
-            prediction = json.loads(raw.removesuffix("<|im_end|>").strip())
-            if self.symbolic:
-                memory = prediction["memory"]
-                if not isinstance(memory, list) or not all(isinstance(f, str) and f.strip() for f in memory):
-                    raise ValueError("Symbolic memory must be a list of nonempty factual strings")
-        except (ValueError, KeyError, TypeError) as error:
-            record = dict(
-                raw_response=raw,
-                error=str(error),
-                phase=phase,
-                step_index=step,
-                current_frames=indices,
-                request_id=body.get("id"),
-                usage=body.get("usage"),
-            )
+        with (self.output / "generation_attempts.jsonl").open("a") as log:
+            log.write(json.dumps(dict(phase=phase, step_index=step, attempts=attempts)) + "\n")
+        if prediction is None:
+            record = dict(error=attempts[-1]['error'], phase=phase, step_index=step, attempts=attempts)
             (self.output / "invalid_prediction.json").write_text(json.dumps(record, indent=2))
-            raise InvalidMemerOutput(str(error)) from error
+            raise InvalidMemerOutput(attempts[-1]['error'])
         positions = prediction["keyframe_positions"]
-        task_key = "task" if self.output_format == "steering_json" else "current_subtask"
-        if (
-            not isinstance(prediction[task_key], str)
-            or not prediction[task_key].strip()
-            or not isinstance(positions, list)
-            or not all(type(p) is int and 1 <= p <= len(indices) for p in positions)
-        ):
-            raise ValueError(f"Invalid MemER prediction: {prediction}")
-        if self.output_format == "steering_json":
-            hints = prediction.get("hints", [])
-            if not isinstance(hints, list) or len(hints) > 2:
-                raise ValueError(f"Invalid hints: {hints}")
-            for hint in hints:
-                point = hint["point_2d"]
-                if (
-                    hint["label"] not in ("grasp_target", "place_target", "move_target")
-                    or not isinstance(point, list)
-                    or len(point) != 2
-                    or not all(type(x) is int and 0 <= x <= 1000 for x in point)
-                ):
-                    raise ValueError(f"Invalid hint: {hint}")
         retained = None
         if self.protocol in ("symbolic_v4", "reference_causal_v5"):
             retained = set(retain_symbolic_v4_frames(self.keyframes, [indices[p - 1] for p in positions], self.reference_count))

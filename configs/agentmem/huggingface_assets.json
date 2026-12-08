@@ -162,5 +162,17 @@
       "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
       "local_directory": "data/original/libero_mem"
     }
+  },
+  "default_vlm_variant": "4in1",
+  "shared_vlm": {
+    "repo_id": "you2who/AgentMem-4in1-VLM",
+    "repo_type": "model",
+    "benchmark": "all4",
+    "component": "vlm",
+    "version": "epoch3_step119361",
+    "local_directory": "models/shared/vlm/all4_epoch3_step119361",
+    "revision": "02a21d01fc44649e2da81f7cd45ed21818add77e",
+    "sha256_manifest": "SHA256SUMS.json",
+    "url": "https://huggingface.co/you2who/AgentMem-4in1-VLM"
   }
 }

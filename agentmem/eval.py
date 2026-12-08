@@ -155,6 +155,7 @@ def main():
     parser.add_argument('--config', type=Path)
     parser.add_argument('--vlm-base', type=Path)
     parser.add_argument('--vlm-adapter', type=Path)
+    parser.add_argument('--vlm-variant', choices=['4in1', 'benchmark'], default='4in1')
     parser.add_argument('--vla-checkpoint', type=Path)
     parser.add_argument('--vlm-device', default='cuda:0')
     parser.add_argument('--vla-device', default='cuda:1')
@@ -184,7 +185,8 @@ def main():
     selected = {entry['component']: entry for entry in assets['repositories'] if entry['benchmark'] == benchmark}
     args.config = args.config or ROOT/'configs/eval'/f'{args.benchmark}.json'
     args.vlm_base = args.vlm_base or ROOT/assets['base_model']['local_directory']
-    args.vlm_adapter = args.vlm_adapter or ROOT/selected['vlm']['local_directory']
+    vlm = assets['shared_vlm'] if args.vlm_variant == '4in1' else selected['vlm']
+    args.vlm_adapter = args.vlm_adapter or ROOT/vlm['local_directory']
     args.vla_checkpoint = args.vla_checkpoint or ROOT/selected['vla']['local_directory']
     if args.episodes < 1:
         parser.error('--episodes must be positive')

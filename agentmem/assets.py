@@ -64,35 +64,55 @@ def extract_annotations(archive, destination):
     verify_files(destination, 'checksums.json')
 
 
+def select_repositories(assets, benchmarks, components, vlm_variant):
+    """Select pinned assets, downloading the shared VLM only once.
+
+    Args:
+        assets: Asset manifest dictionary.
+        benchmarks: Requested benchmark names.
+        components: Requested component names.
+        vlm_variant: Shared '4in1' or per-'benchmark' adapters.
+
+    Returns:
+        List of selected model and annotation repository entries.
+    """
+    selected = [entry for entry in assets['repositories']
+                if entry['benchmark'] in benchmarks and entry['component'] in components
+                and (entry['component'] != 'vlm' or vlm_variant == 'benchmark')]
+    if 'vlm' in components and vlm_variant == '4in1':
+        selected.append(assets['shared_vlm'])
+    return selected
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--benchmarks', nargs='+', choices=['robomme', 'rmbench', 'robodojo_mem', 'libero_mem'], required=True)
     parser.add_argument('--components', nargs='+', choices=['base', 'vlm', 'vla', 'annotations', 'original'], default=['base', 'vlm', 'vla'])
     parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--vlm-variant', choices=['4in1', 'benchmark'], default='4in1')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     root = args.root.resolve()
     assets = json.loads((ROOT/'configs/agentmem/huggingface_assets.json').read_text())
+    repositories = select_repositories(assets, args.benchmarks, args.components, args.vlm_variant)
     if args.dry_run:
         print(json.dumps({'root': str(root), 'base': assets['base_model'] if 'base' in args.components else None,
-                          'assets': [e for e in assets['repositories'] if e['benchmark'] in args.benchmarks and e['component'] in args.components],
+                          'assets': repositories,
                           'originals': {b: assets['upstream_datasets'][b] for b in args.benchmarks} if 'original' in args.components else {}}, indent=2))
         return
     if 'base' in args.components:
         base = assets['base_model']
         snapshot_download(base['repo_id'], revision=base['revision'], local_dir=root/base['local_directory'])
+    for entry in repositories:
+        destination = root/entry['local_directory']
+        download = root/'data/downloads'/entry['repo_id'].split('/')[-1] if entry['component'] == 'annotations' else destination
+        snapshot_download(entry['repo_id'], repo_type=entry['repo_type'], revision=entry['revision'], local_dir=download)
+        count = verify_files(download, 'SHA256SUMS.json')
+        if entry['component'] == 'annotations':
+            archive, = download.glob('*.tar.gz')
+            extract_annotations(archive, destination)
+        print(json.dumps({'repo': entry['repo_id'], 'revision': entry['revision'], 'verified_files': count, 'directory': str(destination)}))
     for benchmark in args.benchmarks:
-        for entry in assets['repositories']:
-            if entry['benchmark'] != benchmark or entry['component'] not in args.components:
-                continue
-            destination = root/entry['local_directory']
-            download = root/'data/downloads'/entry['repo_id'].split('/')[-1] if entry['component'] == 'annotations' else destination
-            snapshot_download(entry['repo_id'], repo_type=entry['repo_type'], revision=entry['revision'], local_dir=download)
-            count = verify_files(download, 'SHA256SUMS.json')
-            if entry['component'] == 'annotations':
-                archive, = download.glob('*.tar.gz')
-                extract_annotations(archive, destination)
-            print(json.dumps({'repo': entry['repo_id'], 'revision': entry['revision'], 'verified_files': count, 'directory': str(destination)}))
         if 'original' in args.components:
             original = assets['upstream_datasets'][benchmark]
             annotation = root/f'data/annotations/{benchmark}/actual_training_v1'

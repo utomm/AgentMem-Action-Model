@@ -115,7 +115,7 @@ def main():
         ]
         print(json.dumps(dict(task=task, command=command)), flush=True)
         with (output / "client.log").open("w") as log:
-            completed = subprocess.run(command, cwd=args.sim_root, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=7200)
+            completed = subprocess.run(command, cwd=args.sim_root, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=None)
         (output / "exit_code").write_text(str(completed.returncode))
         completed.check_returncode()
         result = json.loads((output / f"{task}_result.json").read_text())

@@ -12,12 +12,13 @@ python -m agentmem.assets --benchmarks robomme --components base vlm vla
 python -m agentmem.assets --benchmarks robomme --components base annotations original
 ```
 
-Replace `robomme` with `rmbench`, `robodojo_mem` or `libero_mem`, or list several benchmarks. The downloader verifies checksums and extracts the annotation packages.
+Replace `robomme` with `rmbench`, `robodojo_mem` or `libero_mem`, or list several benchmarks. The downloader verifies checksums and extracts the annotation packages. The default shared 4-in-1 VLM is downloaded once even when several benchmarks are selected. Use `--vlm-variant benchmark` to download the previous per-benchmark adapters.
 
 | Content | Directory |
 |---|---|
 | Qwen base | `models/base/Qwen3-VL-4B-Instruct/` |
-| VLM / VLA weights | `models/<benchmark>/<vlm-or-vla>/<version>/` |
+| Default shared VLM | `models/shared/vlm/all4_epoch3_step119361/` |
+| Per-benchmark VLM / VLA | `models/<benchmark>/<vlm-or-vla>/<version>/` |
 | Original demonstrations | `data/original/<benchmark>/` |
 | Our annotations | `data/annotations/<benchmark>/actual_training_v1/` |
 | Prepared inputs | `data/prepared/<benchmark>/actual_training_v1/` |
